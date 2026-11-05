@@ -14,14 +14,15 @@ const url2 = "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77
 // i first conneted my buttons from my html and also 
 // then i made two variables as two urls beacuse of 2 cities, and then used fetch to request temp from meteo
 // and then assesed the temp from the data from api
-
+// used object - data(pre defined) to get current time and date acc to time zone
 function shownewyorkWeather() {
 const now = new Date();
-
+// Used toLocateTimeString - because it takes current time and date and converts it to a string and gives it to us
 time1.textContent = "Time: " + now.toLocaleTimeString("en-IE", {
     timeZone: "America/New_York"
 });
 
+    // I used fetch to request weather information from API URLs
 fetch(url1)
     .then(function(response) {
         return response.json();
