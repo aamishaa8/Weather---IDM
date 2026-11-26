@@ -1,28 +1,36 @@
 const button1 = document.getElementById("button1");
 const button2 = document.getElementById("button2");
 
+// basically find those buttons so i can use them
+
 const time1 = document.getElementById("time1");
 const temp1 = document.getElementById("temp1");
 
 const time2 = document.getElementById("time2");
 const temp2 = document.getElementById("temp2");
 
+// they are basically variables, empty boxes now where time and temp will be written 
+
 const url1 = "https://api.open-meteo.com/v1/forecast?latitude=40.71&longitude=-74.01&current=temperature_2m&timezone=auto";
 
 const url2 = "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&current=temperature_2m&timezone=auto";
 
-// i first conneted my buttons from my html and also 
-// then i made two variables as two urls beacuse of 2 cities, and then used fetch to request temp from meteo
+// i first conneted my buttons from my html 
+// then i made two variables as two urls beacuse i wanted to keep it simple to learn instead of a dynamic url , and then used fetch to request temp from meteo
 // and then assesed the temp from the data from api
 // used object - data(pre defined) to get current time and date acc to time zone
+
 function shownewyorkWeather() {
 const now = new Date();
-// Used toLocateTimeString - because it takes current time and date and converts it to a string and gives it to us
+    
+// Used toLocateTimeString - because it takes current time and date and converts it to the time and date needed
+    
 time1.textContent = "Time: " + now.toLocaleTimeString("en-IE", {
     timeZone: "America/New_York"
 });
 
     // I used fetch to request weather information from API URLs
+    
 fetch(url1)
     .then(function(response) {
         return response.json();
